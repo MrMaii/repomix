@@ -75,7 +75,7 @@ With the entire codebase available as context, Repomix enables a wide range of a
 
 - **AI-Optimized Output**: Formats your codebase for easy AI processing
 - **Token Counting**: Tracks token usage for LLM context limits
-- **Git-Aware**: Respects your `.gitignore` and `.git/info/exclude` files
+- **Git-Aware**: Respects your `.gitignore`, `.ignore`, `.repomixignore`, and `.git/info/exclude` files
 - **Security-Focused**: Detects sensitive information
 - **Multiple Output Formats**: Choose between plain text, XML, or Markdown
 
