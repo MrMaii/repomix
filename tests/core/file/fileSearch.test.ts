@@ -329,6 +329,10 @@ node_modules
 
       expect(patterns).toEqual(['node_modules', '*.log', '.DS_Store']);
     });
+
+    test('should parse legacy Mac CR-only line endings', () => {
+      expect(parseIgnoreContent('node_modules\r*.log\r.DS_Store')).toEqual(['node_modules', '*.log', '.DS_Store']);
+    });
   });
 
   describe('filterFiles', () => {
