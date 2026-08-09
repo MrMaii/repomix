@@ -77,7 +77,7 @@ With the entire codebase available as context, Repomix enables a wide range of a
 - **Token Counting**: Tracks token usage for LLM context limits
 - **Git-Aware**: Respects your `.gitignore` and `.git/info/exclude` files
 - **Security-Focused**: Detects sensitive information
-- **Multiple Output Formats**: Choose between plain text, XML, or Markdown
+- **Multiple Output Formats**: Choose between plain text, XML, Markdown, or JSON
 
 ## What's Next?
 
