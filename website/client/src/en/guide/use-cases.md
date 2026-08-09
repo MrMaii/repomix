@@ -21,7 +21,7 @@ This video shows how to convert GitHub repositories into AI-readable formats usi
 
 **Use Case**: Quick repository conversion for AI tools
 - Pack public GitHub repos via web interface
-- Choose format: XML, Markdown, or Plain text
+- Choose format: XML, Markdown, JSON, or Plain text
 - Upload to AI assistants for codebase understanding
 
 <YouTubeVideo video-id="XTifjfeMp4M" :start="488" />
