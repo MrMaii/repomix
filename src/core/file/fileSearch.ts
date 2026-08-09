@@ -200,7 +200,9 @@ export const searchFiles = async (
         logger.trace('[stdin mode] Explicit files (absolute):', explicitFiles);
 
         const relativePaths = explicitFiles.map((filePath) => {
-          const relativePath = path.relative(rootDir, filePath);
+          // Globby patterns use POSIX separators even when cwd is on Windows.
+          // Normalizing here keeps piped paths with nested backslashes matchable.
+          const relativePath = toPosixPath(path.relative(rootDir, filePath));
           // Escape the path to handle special characters
           return escapeGlobPattern(relativePath);
         });
