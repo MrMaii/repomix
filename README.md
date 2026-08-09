@@ -150,7 +150,7 @@ name, fill in any optional details, and click the **Pack** button to see your ge
 
 The website offers several convenient features:
 
-- Customizable output format (XML, Markdown, or Plain Text)
+- Customizable output format (XML, Markdown, JSON, or Plain Text)
 - Instant token count estimation
 - Much more!
 
