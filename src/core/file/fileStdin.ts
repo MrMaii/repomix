@@ -19,7 +19,9 @@ export interface StdinDependencies {
  * Removes empty lines and comments (lines starting with #).
  */
 export const filterValidLines = (lines: string[]): string[] => {
-  return lines.map((line) => line.trim()).filter((line) => line && !line.startsWith('#'));
+  return lines
+    .map((line, index) => (index === 0 ? line.replace(/^\uFEFF/, '') : line).trim())
+    .filter((line) => line && !line.startsWith('#'));
 };
 
 /**

@@ -34,6 +34,11 @@ describe('fileStdin', () => {
       expect(result).toEqual(['file1.txt', 'file2.txt', 'file3.txt']);
     });
 
+    it('should strip a UTF-8 BOM from the first path', () => {
+      const result = filterValidLines(['\uFEFFsrc/index.ts', 'src/app.ts']);
+      expect(result).toEqual(['src/index.ts', 'src/app.ts']);
+    });
+
     it('should return empty array when all lines are invalid', () => {
       const lines = ['', '# comment', '   ', '#another comment'];
       const result = filterValidLines(lines);
