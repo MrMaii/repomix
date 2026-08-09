@@ -27,7 +27,7 @@ inputs:
     required: false
     default: "true"
   style:
-    description: "Output style (xml, markdown, plain)"
+    description: "Output style (xml, markdown, json, plain)"
     required: false
     default: "xml"
   additional-args:
