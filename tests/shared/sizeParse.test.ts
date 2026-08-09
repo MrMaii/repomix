@@ -21,6 +21,7 @@ describe('parseHumanSizeToBytes', () => {
   it('rejects invalid formats', () => {
     expect(() => parseHumanSizeToBytes('100')).toThrow(/Invalid size/i);
     expect(() => parseHumanSizeToBytes('0kb')).toThrow(/positive number/i);
+    expect(() => parseHumanSizeToBytes('0.0001kb')).toThrow(/at least 1 byte/i);
     expect(() => parseHumanSizeToBytes('1gb')).toThrow(/Invalid size/i);
   });
 
