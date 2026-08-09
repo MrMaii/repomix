@@ -36,12 +36,14 @@ describe('readRepomixOutputTool', () => {
   }>;
 
   let toolHandler: ToolHandlerType;
+  let toolSpec: { inputSchema: { safeParse: (value: unknown) => { success: boolean } } };
 
   beforeEach(() => {
     vi.resetAllMocks();
 
     registerReadRepomixOutputTool(mockMcpServer as unknown as McpServer);
 
+    toolSpec = mockMcpServer.registerTool.mock.calls[0][1] as typeof toolSpec;
     toolHandler = mockMcpServer.registerTool.mock.calls[0][2];
   });
 
@@ -51,6 +53,11 @@ describe('readRepomixOutputTool', () => {
       expect.any(Object), // tool spec
       expect.any(Function),
     );
+  });
+
+  it('should reject fractional line numbers at the input boundary', () => {
+    expect(toolSpec.inputSchema.safeParse({ outputId: 'test-id', startLine: 1.5 }).success).toBe(false);
+    expect(toolSpec.inputSchema.safeParse({ outputId: 'test-id', endLine: 2.25 }).success).toBe(false);
   });
 
   it('should return an error if output file ID is not found', async () => {
