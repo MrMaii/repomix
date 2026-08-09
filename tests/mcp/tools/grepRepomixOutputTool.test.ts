@@ -357,6 +357,10 @@ describe('grepRepomixOutputTool', () => {
       // Should not duplicate lines and should merge overlapping contexts
       expect(result).toEqual(['1-line 1', '2:pattern match', '3-line 3', '4-another pattern']);
     });
+
+    it('should clamp negative context counts for direct callers', () => {
+      expect(formatSearchResults(lines, [matches[0]], -1, -1)).toEqual(['2:pattern match']);
+    });
   });
 
   describe('performGrepSearch', () => {

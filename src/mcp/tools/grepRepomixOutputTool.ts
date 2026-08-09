@@ -288,10 +288,12 @@ export const formatSearchResults = (
 
   const resultLines: string[] = [];
   const addedLines = new Set<number>();
+  const safeBeforeLines = Math.max(0, Math.trunc(beforeLines));
+  const safeAfterLines = Math.max(0, Math.trunc(afterLines));
 
   for (const match of matches) {
-    const start = Math.max(0, match.lineNumber - 1 - beforeLines);
-    const end = Math.min(lines.length - 1, match.lineNumber - 1 + afterLines);
+    const start = Math.max(0, match.lineNumber - 1 - safeBeforeLines);
+    const end = Math.min(lines.length - 1, match.lineNumber - 1 + safeAfterLines);
 
     // Add separator if there's a gap between previous and current context
     if (resultLines.length > 0 && start > Math.min(...addedLines) + 1) {
