@@ -41,7 +41,7 @@ description: Reference every Repomix CLI option for input, output, file selectio
 | `--split-output <size>` | Split output into multiple numbered files (e.g., `repomix-output.1.xml`); size like `500kb`, `2mb`, or `1.5mb` |
 | `--include-empty-directories` | Include folders with no files in directory structure |
 | `--include-full-directory-structure` | Show entire repository tree in the Directory Structure section, even when using `--include` patterns |
-| `--no-git-sort-by-changes` | Don't sort files by git change frequency (default: most changed files first) |
+| `--no-git-sort-by-changes` | Don't sort files by git change frequency (default: most changed files last) |
 | `--include-diffs` | Add git diff section showing working tree and staged changes |
 | `--include-logs` | Add git commit history with messages and changed files |
 | `--include-logs-count <count>` | Number of recent commits to include with `--include-logs` (default: `50`) |
