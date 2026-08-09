@@ -422,12 +422,14 @@ describe('grepRepomixOutputTool', () => {
     }>;
 
     let toolHandler: ToolHandlerType;
+    let toolSpec: { inputSchema: { safeParse: (value: unknown) => { success: boolean } } };
 
     beforeEach(() => {
       vi.resetAllMocks();
 
       registerGrepRepomixOutputTool(mockMcpServer as unknown as McpServer);
 
+      toolSpec = mockMcpServer.registerTool.mock.calls[0][1] as typeof toolSpec;
       toolHandler = mockMcpServer.registerTool.mock.calls[0][2];
     });
 
@@ -436,6 +438,15 @@ describe('grepRepomixOutputTool', () => {
         'grep_repomix_output',
         expect.any(Object), // tool spec
         expect.any(Function),
+      );
+    });
+
+    it('should reject negative and fractional context counts at the input boundary', () => {
+      expect(toolSpec.inputSchema.safeParse({ outputId: 'test-id', pattern: 'x', contextLines: -1 }).success).toBe(
+        false,
+      );
+      expect(toolSpec.inputSchema.safeParse({ outputId: 'test-id', pattern: 'x', beforeLines: 1.5 }).success).toBe(
+        false,
       );
     });
 
