@@ -32,7 +32,15 @@ export const resolveAndDeduplicatePaths = (lines: string[], cwd: string): string
     return filePath;
   });
 
-  return [...new Set(resolvedPaths)];
+  const seen = new Set<string>();
+  return resolvedPaths.filter((filePath) => {
+    // Windows treats paths case-insensitively, so differently-cased stdin lines
+    // can otherwise select the same file twice.
+    const key = process.platform === 'win32' ? filePath.toLowerCase() : filePath;
+    if (seen.has(key)) return false;
+    seen.add(key);
+    return true;
+  });
 };
 
 /**

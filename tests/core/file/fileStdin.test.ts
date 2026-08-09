@@ -102,6 +102,13 @@ describe('fileStdin', () => {
       ];
       expect(result).toEqual(expected);
     });
+
+    it('should deduplicate case-insensitive paths on Windows', () => {
+      if (process.platform !== 'win32') return;
+
+      const result = resolveAndDeduplicatePaths(['src/file.ts', 'SRC/FILE.TS'], cwd);
+      expect(result).toEqual([path.resolve(cwd, 'src/file.ts')]);
+    });
   });
 
   describe('readLinesFromStream', () => {
