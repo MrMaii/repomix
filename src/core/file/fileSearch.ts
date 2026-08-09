@@ -356,8 +356,8 @@ export const searchFiles = async (
 export const parseIgnoreContent = (content: string): string[] => {
   if (!content) return [];
 
-  return content.split('\n').reduce<string[]>((acc, line) => {
-    const trimmedLine = line.trim();
+  return content.split('\n').reduce<string[]>((acc, line, index) => {
+    const trimmedLine = (index === 0 ? line.replace(/^\uFEFF/, '') : line).trim();
     if (trimmedLine && !trimmedLine.startsWith('#')) {
       acc.push(trimmedLine);
     }

@@ -329,6 +329,10 @@ node_modules
 
       expect(patterns).toEqual(['node_modules', '*.log', '.DS_Store']);
     });
+
+    test('should strip a UTF-8 BOM from the first pattern', () => {
+      expect(parseIgnoreContent('\uFEFFnode_modules\n*.log')).toEqual(['node_modules', '*.log']);
+    });
   });
 
   describe('filterFiles', () => {
